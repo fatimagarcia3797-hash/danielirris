@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DANISAURIA</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #ffd6d6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    perspective: 1200px;
+}
+
+.sobre {
+    position: absolute;
+    width: 90vw;
+    max-width: 350px;
+    height: 500px;
+    background: #ff6b81;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 20;
+    transition: 1s;
+}
+
+.sobre::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff8fa3;
+    clip-path: polygon(0 0, 50% 50%, 100% 0);
+    transform-origin: top;
+    transition: 1s;
+}
+
+.sobre.abierto::before {
+    transform: rotateX(180deg);
+}
+
+.card {
+    width: 90vw;
+    max-width: 350px;
+    height: 500px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s;
+}
+
+.card.voltear {
+    transform: rotateY(180deg);
+}
+
+.face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.front {
+    background: white;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.front h2 {
+    text-align: center;
+}
+
+.front p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.back {
+    background: black;
+    transform: rotateY(180deg);
+    position: relative;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background: #ff6b81;
+    border: none;
+    color: white;
+    border-radius: 10px;
+}
+
+.track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease;
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.caption {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    color: white;
+    background: rgba(0,0,0,0.5);
+    padding: 6px;
+    border-radius: 8px;
+}
+
+.controls {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.controls button {
+    width: auto;
+    background: rgba(0,0,0,0.5);
+}
+
+.final {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+.carta-final {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 300px;
+    text-align: center;
+}
+
+.sobre-texto {
+    color: white;
+    text-align: center;
+    z-index: 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sobre" id="sobre" onclick="abrirSobre()">
+    <div class="sobre-texto">Toca para abrir 💌</div>
+</div>
+
+<div class="container">
+    <div class="card" id="card">
+
+        <div class="face front">
+            <h2>DANISAURIA</h2>
+
+            <p>
+            Hola mi amor, esta vez quise hacer algo un poquito diferente y a su vez algo que puedas llevar contigo a todos lados.  
+            No sabes lo feliz que soy desde que estoy a tu lado, han sido 13 hermosos meses llenos de aventuras, experiencias, risas y sobre todo de muchísimo amor.  
+            Estoy sumamente agradecida con la vida por darme el regalo más hermoso, el tener a una compañera de vida como tú.  
+            Lo más increíble es que este mes es más especial ya que es nuestro primer mes ya no siendo solamente novias sino como prometidas, y te juro que sigo sin saber qué es lo que hice bien para poder tener ese enorme privilegio.
+            </p>
+
+            <p>
+            Si algo quiero que tengas muy presente es que yo te amo demasiado, eres mi motivación día a día.  
+            Gracias a que estás al pendiente cuidando a que esta pobre mugrosa se encuentre bien.  
+            Contigo realmente he podido experimentar lo que es ser amada incondicionalmente, ya que me lo has demostrado en mil formas diferentes.  
+            Y es por ello que yo trato de ser una mejor persona, porque alguien tan increíble como tú merece a alguien digno.
+            </p>
+
+            <p>
+            Claro que sigo trabajando día con día para no dejar de serlo.  
+            Te amo bien muchísimo amorcito, de verdad muchas gracias por regalarme un mes más juntas 
+            </p>
+
+            <button onclick="voltear()">Aun hay mas que ver 📸</button>
+        </div>
+
+        <div class="face back">
+
+            <div class="track" id="track">
+
+                <div class="slide"><img src="foto1.jpg"></div>
+                <div class="slide"><img src="foto2.jpg"></div>
+                <div class="slide"><img src="foto3.jpg"></div>
+                <div class="slide"><img src="foto4.jpg"></div>
+                <div class="slide"><img src="foto5.jpg"></div>
+
+                <div class="slide final">
+                    <div class="carta-final">
+                        <p>
+                        Al ver estas fotos solo puedo pensar una cosa: qué suerte tengo de tener algo tan especial, que hace que decir adiós sea tan difícil.  
+                        Por eso, cuando las veo, hacen que extrañarte no sea tan duro. 
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="controls">
+                <button onclick="mover(-1)">◀</button>
+                <button onclick="mover(1)">▶</button>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let index = 0;
+const total = 6;
+
+function abrirSobre() {
+    document.getElementById("sobre").classList.add("abierto");
+    setTimeout(() => {
+        document.getElementById("sobre").style.display = "none";
+    }, 1000);
+}
+
+function voltear() {
+    document.getElementById("card").classList.add("voltear");
+    document.getElementById("musica").play();
+}
+
+function mover(dir) {
+    if (index === total - 1 && dir === 1) {
+        // reinicio completo
+        index = 0;
+        document.getElementById("track").style.transform = "translateX(0%)";
+        document.getElementById("card").classList.remove("voltear");
+        document.getElementById("sobre").style.display = "flex";
+        document.getElementById("sobre").classList.remove("abierto");
+        document.getElementById("musica").pause();
+        document.getElementById("musica").currentTime = 0;
+        return;
+    }
+
+    index = (index + dir + total) % total;
+    document.getElementById("track").style.transform =
+        "translateX(-" + (index * 100) + "%)";
+}
+</script>
+
+</body>
+</html>
